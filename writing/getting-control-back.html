@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10151a">
+  <title>Getting control back · Artur Alkaim</title>
+  <meta name="description" content="Claude Code took away the control I had when I read every line. The Forge is how we got it back, without reading every line.">
+  <link rel="alternate" type="application/rss+xml" title="Artur Alkaim · writing" href="https://alkaim.pt/feed.xml">
+  <link rel="canonical" href="https://alkaim.pt/writing/getting-control-back">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://alkaim.pt/writing/getting-control-back">
+  <meta property="og:title" content="Getting control back">
+  <meta property="og:description" content="Claude Code took away the control I had when I read every line. The Forge is how we got it back, without reading every line.">
+  <meta property="article:published_time" content="2026-11-30">
+  <meta property="og:image" content="https://alkaim.pt/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Artur Alkaim, software engineer in Lisbon">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@arturalkaim">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Crect%20width='16'%20height='16'%20rx='3'%20fill='%2310151a'/%3E%3Crect%20x='4'%20y='4'%20width='5'%20height='8'%20fill='%23e2a13e'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #10151a;
+      --card: #151b21;
+      --line: #223039;
+      --ink: #c8d3db;
+      --bright: #e8eef3;
+      --dim: #7d8c98;
+      --amber: #e2a13e;
+      --cyan: #58b7c3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 14.5px/1.75 "SF Mono", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--amber); color: var(--bg); }
+    a { color: var(--cyan); }
+    a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+
+    .page { max-width: 760px; margin: 0 auto; padding: 72px 24px 64px; }
+
+    /* header */
+    .prompt { color: var(--dim); margin: 0 0 6px; font-size: 13px; }
+    .prompt a { color: var(--cyan); text-decoration: none; }
+    .prompt a:hover { text-decoration: underline; }
+    h1 {
+      font-size: clamp(24px, 4.5vw, 34px);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0 0 12px;
+      color: var(--bright);
+    }
+    .meta { color: var(--dim); font-size: 12.5px; margin: 0 0 48px; }
+
+    /* article body */
+    article { max-width: 68ch; }
+    article h2, article h3 { color: var(--bright); font-weight: 600; line-height: 1.4; margin: 44px 0 12px; }
+    article h2 { font-size: 17px; }
+    article h2::before { content: "## "; color: var(--amber); }
+    article h3 { font-size: 15px; }
+    article h3::before { content: "### "; color: var(--amber); }
+    article p { margin: 0 0 18px; }
+    article strong { color: var(--bright); font-weight: 600; }
+    article ul, article ol { padding-left: 24px; margin: 0 0 18px; }
+    article li { margin-bottom: 6px; }
+    article ul { list-style: none; }
+    article ul li { position: relative; }
+    article ul li::before { content: "-"; position: absolute; left: -16px; color: var(--amber); }
+    article blockquote {
+      margin: 0 0 18px;
+      padding: 2px 0 2px 18px;
+      border-left: 2px solid var(--amber);
+      color: var(--dim);
+    }
+    article code {
+      font: inherit;
+      font-size: 13px;
+      color: var(--bright);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    article pre {
+      margin: 0 0 22px;
+      padding: 14px 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    article pre code { background: none; border: 0; padding: 0; color: var(--ink); }
+    article img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+    article figure { margin: 0 0 22px; }
+    article figcaption { color: var(--dim); font-size: 12px; margin-top: 6px; }
+    article hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+
+    footer {
+      margin-top: 72px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--dim);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+    }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--amber); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="prompt"><a href="/">artur@alkaim.pt</a> ~/writing % cat getting-control-back.md</p>
+      <h1>Getting control back</h1>
+      <p class="meta"><time datetime="2026-11-30">2026-11-30</time> &middot; 5 min read</p>
+    </header>
+
+    <article>
+      <blockquote><p>You have made 63 tool calls without editing, compiling, or testing. You are exploring without acting.</p></blockquote>
+
+      <p>Our tool told an AI agent that in April, and then killed the run. I sent the log to my teammate with "This is nice 🙂". I think I meant it.</p>
+
+      <p>In <a href="/writing/the-lazy-way-to-ai">my last post</a> I wrote about how hard it was to let go of control when I moved to Claude Code. With Windsurf I read every line, and with Claude Code I gave it a ticket and it spat out a lot of stuff I hadn't read yet. This post is about how we got some of that control back without going back to reading every line.</p>
+
+      <h2>My lazy version</h2>
+
+      <p>At the start of 2026, right after Opus 4.5 took over our Christmas, I had a few commands of my own. <code>/jira-analyze</code> took a ticket, dug through the code and wrote an analysis with the requirements, current state, a couple of approaches, risks and open questions. <code>/jira-implement</code> went further: it made a plan, asked a second model to review it, and then implemented it. I was writing the same prompt for every ticket, so I turned it into a command. Pure laziness.</p>
+
+      <p>Then I tried to be ambitious to see how far I could push it, so I wrote <code>/sprint</code>. It fetched all my open tickets in the current sprint, sent one agent per ticket to research it, all in parallel, and came back with a summary. I picked which ones to go ahead with, added some context, and it implemented each one in its own worktree, with tests, and opened the PRs. It worked better than I expected.</p>
+
+      <p>There was one rule in it I never removed: "Never skip Phase 3". That's the step where it stops and asks me. Even being lazy I wasn't ready to let it go from ticket to PR without looking.</p>
+
+      <p>When someone asked me about it in March, this is what I said:</p>
+
+      <blockquote><p>/sprint was something I worked for myself, thus using my own private commands… a colleague saw it running and suggested that I publish it for others. But needs some cleaning up.</p></blockquote>
+
+      <p>So I cleaned it up and published it.</p>
+
+      <h2>Two tools, same problem</h2>
+
+      <p>At the same time a teammate was building his own tool, the workflow harness. We talked about ideas in calls, but the design was mostly his.</p>
+
+      <p>He went at it from the other side. <code>/sprint</code> was about doing many tickets at once and keeping me in the loop, and the harness was about making one ticket's output something you could trust:</p>
+
+      <ul>
+        <li><strong>Investigate</strong> the ticket and write down the evidence.</li>
+        <li><strong>Adversary</strong>: a second pass that tries to break the analysis before any code is written.</li>
+        <li><strong>Implement</strong>, with tests first for bugs.</li>
+        <li><strong>Verify</strong> against the project's rules before anything gets pushed.</li>
+        <li>Then open the PR.</li>
+      </ul>
+
+      <p>My second-model review was a quick "does this plan make sense?". He took that much further, into a separate step with its own rules whose whole job is to find where the analysis is wrong.</p>
+
+      <p>In mid-March he packaged it and shared it with me and another colleague. Two weeks later that colleague ran a whole supplier integration through it: ten work packages, ten PRs, all merged into the feature branch. Not perfectly, though: on most of them the agents skipped the investigation step and went straight to code. That's when I stopped thinking of it as his tool and started thinking about how to get everyone else to use it.</p>
+
+      <h2>The part I built</h2>
+
+      <p>You know me by now, I built a dashboard.</p>
+
+      <p>Installing the harness needed a few tools and credentials and that's where people got stuck, so the first version just helped with setup. Soon after you could trigger a run from the browser, watch the steps and read the logs. By late April it was one <code>npm install</code> away instead of cloning repos and running install scripts.</p>
+
+      <h2>An AI named it</h2>
+
+      <p>"Workflow harness" was not a name anyone was excited about. In April my teammate brought up Hephaestus, the Greek god of the forge, and I asked Claude for ideas. Its answer:</p>
+
+      <blockquote><p>forge is the strongest. It's short, memorable, evokes the idea of disciplined crafting under pressure… The investigation → adversary → implement → verify cycle literally describes forging metal.</p></blockquote>
+
+      <p>By the end of the week it was the Forge.</p>
+
+      <h2>Control without reading every line</h2>
+
+      <p>Claude Code alone was good but not consistent, and I think it still isn't, just much less. On one ticket it gives you the perfect solution and on the next one it misses a detail and generates mostly slop, and you don't know which one you got until you read it all.</p>
+
+      <p>What the Forge gives you is consistency. The agent has to argue against its own plan before writing code, it has to show test output instead of just saying the tests pass, and when it starts going in circles something stops it, like that 63-tool-calls message. I don't read every line anymore. The control is in the rules the agent can't skip.</p>
+
+      <p>It costs more tokens and it takes longer. Time was never really the problem though. Because I can trust a run, I can start the next one, and the next, and that's what let us work on several tickets in parallel.</p>
+
+      <h2>Leadership started pushing</h2>
+
+      <p>In May our COO asked me for a video of the Forge, and a week later asked for it to be demoed in each squad "to make sure they start using it too". For years I'd been the one sending recordings to colleagues and asking "have you tried this yet?", so that was new.</p>
+
+      <h2>What people told us</h2>
+
+      <p>Not everything went well. One of the first pieces of feedback, in May:</p>
+
+      <blockquote><p>It polluted my setup quite a lot, consumes tokens, and skills are triggered from forge when I do other stuff.</p></blockquote>
+
+      <p>The tokens part never really went away. We all have a subscription with a limit, and tokens spent on one careful run are tokens you can't spend on the next ticket. My own status update in September still had "More things being done, means tokens running out faster" under challenges.</p>
+
+      <p>The Forge is also only as good as the ticket. A lot of our bug tickets came with a technical spec already written in, and often it was wrong, and the Forge would believe it and go in the wrong direction. A simple ticket works better: current behaviour, expected behaviour, steps to reproduce.</p>
+
+      <p>And then control again. Some developers wanted to run the skills, like <code>/investigate</code> and <code>/implement</code>, directly in Claude Code instead of through the dashboard. My first reaction, in May, was:</p>
+
+      <blockquote><p>if we use only the skills inside claude code and use the forge as "read only", it would work. but kills the value</p></blockquote>
+
+      <p>Looking back that's the same thing I felt with Claude Code a year earlier, so I get it.</p>
+
+      <p>The models also keep getting better. Some of the gates catch fewer and fewer problems, and every gate costs time. I don't think harnesses are going away, but I'd loosen some parts and tighten others.</p>
+
+      <h2>Still lazy</h2>
+
+      <p>The idea hasn't changed since I pasted that first ticket into Windsurf: a ticket goes in, a PR comes out, and then you check if it runs. The difference is that now most of the checking is written down, so I don't have to repeat it.</p>
+    </article>
+
+    <footer>
+      <a href="/">&larr; cd ~</a>
+      <span>Thoughts? <a href="mailto:artur@alkaim.pt">artur@alkaim.pt</a></span>
+    </footer>
+  </main>
+</body>
+</html>

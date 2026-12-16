@@ -39,6 +39,9 @@ engineers to actually work with them.
   cake after each. One engine, one file per kid, shared leaderboard, frame-hash regression tests.
   JS · canvas. The games themselves are for the kids, not for the internet, but you can play
   the Peter Pan demo. (for the kids)
+- **mane/** (https://mane.alkaim.pt) · A top-down pixel sim about AI and work. A kid builds a robot
+  called Bolt in the family garage and grows it into an industry, and every bot you build changes
+  the town a little. It asks, it doesn't preach. JS · canvas. (● prototype)
 - **brandbassador/** (links to https://club.co, the renamed platform) — Led iOS + Android development for an international
   ambassador-marketing platform, now called Club. Ionic · Angular · Node. (syone · 2016–18)
 - **archive/** — reddal.gg (esports ladders; React · Node · MongoDB), beautify.pt, where-to-eat, and other retired experiments.
@@ -64,5 +67,7 @@ list in index.html, and add an <item> to feed.xml
 off the site.
 
 Posts:
+- 2026-12-04 · Selling tools to engineers (/writing/selling-tools-to-engineers)
+- 2026-11-30 · Getting control back (/writing/getting-control-back)
 - 2026-10-19 · The lazy way to AI (/writing/the-lazy-way-to-ai)
 - 2026-10-19 — Hello (/writing/hello)
